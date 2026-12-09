@@ -16,12 +16,6 @@ and Algorithms, executing code, and evaluating programming solutions.
 
 <img src="https://skillicons.dev/icons?i=react,redux,nodejs,express,mongodb,redis,tailwind,js" />
 
-<br><br>
-
-<a href="https://algojudge-frontend.onrender.com/">
-  <img src="screenshots/dashboard.png" alt="AlgoJudge Dashboard" width="100%" />
-</a>
-
 </div>
 
 ---
@@ -39,50 +33,23 @@ dark-themed interface.
 
 The project demonstrates practical implementation of full-stack
 development, RESTful APIs, authentication, database management,
-and automated code evaluation.
+state management, and automated code evaluation.
 
 ## ✨ Key Features
 
 | Feature | Description |
 | :--- | :--- |
-| 🔐 Authentication | JWT-based user registration and login |
-| 🌐 Google Sign-In | Convenient Google account authentication |
+| 🔐 User Authentication | JWT-based user registration and login |
+| 🌐 Google Sign-In | Google account authentication option |
 | 📧 Email Verification | OTP verification using Redis and Nodemailer |
 | 🧩 Problem Library | Practice Data Structures and Algorithms |
-| 🔍 Advanced Filters | Filter problems by difficulty, topic, and status |
+| 🔍 Problem Filters | Filter problems by difficulty, topic, and status |
 | 💻 Code Editor | Write solutions in multiple programming languages |
 | ⚡ Code Execution | Execute code and view output for custom inputs |
 | 🧪 Automated Evaluation | Evaluate solutions against predefined test cases |
 | 📊 Submission Tracking | Track solution results and solved problems |
 | 🛡️ Admin Dashboard | Create, manage, and delete coding problems |
 | 🎨 Modern Interface | Dark-themed UI with gradient accents |
-
-## 📸 Application Preview
-
-<table>
-  <tr>
-    <td align="center" width="50%">
-      <b>User Authentication</b>
-      <br><br>
-      <img src="screenshots/signup.png"
-           alt="AlgoJudge Signup"
-           width="100%" />
-    </td>
-    <td align="center" width="50%">
-      <b>Problem Dashboard</b>
-      <br><br>
-      <img src="screenshots/dashboard.png"
-           alt="AlgoJudge Problem Dashboard"
-           width="100%" />
-    </td>
-  </tr>
-</table>
-
-<div align="center">
-
-[**Explore the Live Application →**](https://algojudge-frontend.onrender.com/signup)
-
-</div>
 
 ## 🛠️ Technology Stack
 
@@ -96,7 +63,7 @@ and automated code evaluation.
 | Redux Toolkit | Centralized state management |
 | JavaScript | Application logic |
 | Tailwind CSS | Utility-first styling |
-| DaisyUI | UI component library |
+| DaisyUI | Reusable UI components |
 | Axios | API communication |
 
 ### Backend
@@ -108,18 +75,21 @@ and automated code evaluation.
 | Node.js | Server-side JavaScript runtime |
 | Express.js | RESTful API development |
 | MongoDB | Persistent application data |
-| Redis | Temporary OTP storage |
+| Redis | Temporary OTP storage and verification |
 | JWT | Token-based authentication |
-| Nodemailer | Email and OTP delivery |
+| Nodemailer | Email communication and OTP delivery |
 | Google Sign-In | Google account authentication |
 
 ### Development & Deployment
 
 <img src="https://skillicons.dev/icons?i=git,github,vscode" />
 
-- **Git & GitHub** — Version control
-- **Render** — Application hosting
-- **REST APIs** — Client-server communication
+| Technology | Purpose |
+| :--- | :--- |
+| Git | Version control |
+| GitHub | Source code management |
+| Render | Application deployment |
+| REST APIs | Client-server communication |
 
 ## 🏗️ System Architecture
 
@@ -166,7 +136,7 @@ flowchart TD
 - Redis temporarily stores the verification OTP.
 - User completes email verification.
 - JWT-based authentication enables access to protected features.
-- Users can also authenticate using Google Sign-In.
+- Google Sign-In provides an alternative authentication option.
 
 ### 02 — Problem Discovery
 
@@ -182,16 +152,22 @@ flowchart TD
 flowchart LR
 
     A[Select Problem] --> B[Write Code]
-    B --> C[Run / Submit]
-    C --> D[Code Execution]
-    D --> E[Test Case Evaluation]
-    E --> F{Result}
-    F -->|Passed| G[Accepted]
-    F -->|Failed| H[Feedback]
-    H --> B
+    B --> C{Action}
 
-    style G fill:#15803d,color:#fff
-    style H fill:#b91c1c,color:#fff
+    C -->|Run| D[Execute Code]
+    D --> E[Display Output]
+
+    C -->|Submit| F[Test Case Evaluation]
+    F --> G{Result}
+
+    G -->|Passed| H[Accepted]
+    G -->|Failed| I[Feedback]
+
+    I --> B
+
+    style H fill:#15803d,color:#fff
+    style I fill:#b91c1c,color:#fff
+    style D fill:#4338ca,color:#fff
 ```
 
 - Write solutions using a supported programming language.
@@ -220,8 +196,7 @@ AlgoJudge/
 │   │   ├── models/
 │   │   ├── middleware/
 │   │   └── utils/
-│   ├── package.json
-│   └── .env
+│   └── package.json
 │
 ├── frontend/
 │   ├── src/
@@ -230,10 +205,6 @@ AlgoJudge/
 │   │   ├── store/
 │   │   └── utils/
 │   └── package.json
-│
-├── screenshots/
-│   ├── signup.png
-│   └── dashboard.png
 │
 └── README.md
 ```
@@ -258,6 +229,8 @@ cd algojudge
 ```
 
 ### 2. Backend Setup
+
+Navigate to the backend directory and install dependencies.
 
 ```bash
 cd backend
@@ -303,23 +276,30 @@ Open the local URL displayed in your terminal.
 
 ## 💡 Engineering Highlights
 
-- **Modular Architecture** — Separation of frontend and backend responsibilities.
+- **Modular Architecture** — Separation of frontend and backend
+  responsibilities for better maintainability.
 
-- **RESTful APIs** — Structured communication between client and server.
+- **RESTful APIs** — Structured communication between the client
+  and server.
 
-- **Authentication** — JWT-based authentication and Google Sign-In.
+- **Authentication** — JWT-based authentication, email verification,
+  and Google Sign-In.
 
 - **Redis Integration** — Temporary OTP storage and verification.
 
 - **Database Management** — MongoDB-based persistent data storage.
 
-- **State Management** — Centralized frontend state using Redux Toolkit.
+- **State Management** — Centralized frontend state management
+  using Redux Toolkit.
 
-- **Automated Evaluation** — Test case-based solution validation.
+- **Automated Evaluation** — Test case-based solution validation
+  and execution feedback.
 
-- **Problem Management** — Administrative tools for managing coding problems.
+- **Problem Management** — Administrative tools for managing
+  coding problems and test cases.
 
-- **Modern UI** — Dark-themed interface designed for coding practice.
+- **Modern User Interface** — Dark-themed interface with
+  gradient accents designed for coding practice.
 
 ## 🚀 Deployment
 
@@ -351,8 +331,23 @@ Contributions, suggestions, and improvements are welcome.
 
 1. Fork the repository.
 2. Create a feature branch.
+
+```bash
+git checkout -b feature/your-feature
+```
+
 3. Commit your changes.
+
+```bash
+git commit -m "Add new feature"
+```
+
 4. Push the branch.
+
+```bash
+git push origin feature/your-feature
+```
+
 5. Open a pull request.
 
 ## 👨‍💻 Developer
